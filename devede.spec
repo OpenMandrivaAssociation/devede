@@ -1,14 +1,14 @@
 %define oname devedeng
 
-Summary:		Graphical frontend to create video DVDs/(S)VCDs
+Summary:	Graphical front-end to create video DVDs/(S)VCDs
 Name:		devede
-Version:		4.21.3.1
-Release:		2
-License:		GPLv3+
+Version:	4.22.1
+Release:	1
+License:	GPL-3.0-only
 Group:	Graphics
 Url:		https://www.rastersoft.com/programas/devede.html
 Source0:	https://gitlab.com/rastersoft/devedeng/-/archive/%{version}/%{oname}-%{version}.tar.bz2
-# Created from upstream .svg icon by GIMP - ImageMagick does not do well
+# Created manually from upstream .svg icon by GIMP - ImageMagick does not do well
 # at converting .svg on the fly - AdamW 2007/09
 Source1:	devede-16.png
 Source2:	devede-32.png
@@ -23,38 +23,39 @@ BuildRequires:		python%{pyver}dist(pip)
 BuildRequires:		python%{pyver}dist(pyproject-api)
 BuildRequires:		python%{pyver}dist(setuptools)
 BuildRequires:		python%{pyver}dist(wheel)
-BuildArch:		noarch
-Requires:	dvdauthor
-Requires:	ffmpeg
-Requires:	mkisofs
-Requires:	python >= 3.12
-Requires:	python-cairo
-Requires:	python%{pyver}dist(setuptools)
-Requires:	typelib(Gtk) = 3.0
-Requires:	vcdimager
+BuildArch:	noarch
+Requires:		dvdauthor
+Requires:		ffmpeg
+Requires:		mkisofs
+Requires:		python >= 3.12
+Requires:		python-cairo
+Requires:		python%{pyver}dist(setuptools)
+Requires:		typelib(Gtk) = 3.0
+Requires:		vcdimager
 Recommends:	k3b
 Recommends:	mpv
 Recommends:	vlc
-
 
 %description
 DeVeDe NG is a program to create video DVDs (compatible with home players)
 from nearly any video format. It only uses Python, Mpv, Mencoder, DVDAuthor,
 VCDImager and mkisofs, so it has very few dependencies.
 
-%files
+%files 
 #-f %%{oname}.lang
+%license COPYING
+%doc HISTORY.md
 %doc src/%{oname}/data/doc/*
 %{_bindir}/%{name}_ng
 %{_datadir}/applications/%{name}_ng.desktop
 #{_datadir}/%%{oname}
 #{_datadir}/doc/%%{oname}
 %{_datadir}/metainfo/com.rastersoft.%{oname}.appdata.xml
-%{_iconsdir}/hicolor/*/apps/%{oname}.*
+%{_iconsdir}/hicolor/*/apps/%{oname}.png
 %{_iconsdir}/hicolor/scalable/apps/%{oname}_icon.svg
 %{_mandir}/man1/%{name}.1*
 %{py_puresitedir}/%{oname}
-%{py_puresitedir}/%{oname}-4.21.3.dist-info
+%{py_puresitedir}/%{oname}-4.22.0.dist-info
 %{py_puresitedir}/copy_files_verbose.py
 %{py_puresitedir}/__pycache__/copy_files_verbose.cpython-3*.pyc
 
